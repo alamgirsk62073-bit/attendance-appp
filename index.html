@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>School Attendance App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Attendance App</h1>
+      <p class="subtitle">Works on Android & iOS browsers — share the <strong>index.html</strong> or ZIP via WhatsApp.</p>
+    </header>
+
+    <nav class="tabs">
+      <button id="homeTab" class="active">Home</button>
+      <button id="teacherTab">Teacher</button>
+      <button id="studentTab">Student</button>
+      <button id="summaryTab">Summary</button>
+    </nav>
+
+    <main id="main">
+      <section id="home">
+        <h2>Welcome</h2>
+        <p>Use the <strong>Teacher</strong> tab to manage class roster and take attendance. Use the <strong>Student</strong> tab so students can mark themselves present.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>Save by Date</h3>
+            <p>Attendance is saved in the browser (localStorage) with a date key. You can export CSV for submission.</p>
+          </div>
+          <div class="card">
+            <h3>Cross-platform</h3>
+            <p>Open <code>index.html</code> in any mobile browser (Android or iOS). Share the ZIP or file link on WhatsApp.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="teacher" class="hidden">
+        <h2>Teacher Panel</h2>
+        <div class="row">
+          <div class="box">
+            <h3>Class Roster</h3>
+            <input id="newStudentName" placeholder="Student name" />
+            <button id="addStudentBtn">Add Student</button>
+            <ul id="rosterList"></ul>
+          </div>
+          <div class="box">
+            <h3>Mark Attendance</h3>
+            <label for="attDate">Date:</label>
+            <input type="date" id="attDate" />
+            <div id="attendanceList" class="attendance-list"></div>
+            <button id="saveAttendanceBtn">Save Attendance</button>
+            <button id="clearAttendanceBtn" class="danger">Clear Today's Marks</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="box full">
+            <h3>Export / Manage</h3>
+            <button id="exportCsvBtn">Export CSV for Selected Date</button>
+            <label for="exportDate">Export Date:</label>
+            <input type="date" id="exportDate" />
+            <button id="importSample">Load Sample Roster</button>
+            <p class="help">Tip: If you want to submit, export CSV and upload it where required or share via WhatsApp.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="student" class="hidden">
+        <h2>Student Panel</h2>
+        <p>Students: choose your name from the roster and press <strong>Mark Present</strong>.</p>
+        <label for="studentSelect">Your Name:</label>
+        <select id="studentSelect"></select>
+        <label for="studentDate">Date:</label>
+        <input type="date" id="studentDate" />
+        <button id="markPresentBtn">Mark Present</button>
+        <p id="studentMsg" class="msg"></p>
+      </section>
+
+      <section id="summary" class="hidden">
+        <h2>Attendance Summary</h2>
+        <label for="summaryDate">Choose Date:</label>
+        <input type="date" id="summaryDate" />
+        <button id="showSummaryBtn">Show Summary</button>
+        <div id="summaryArea"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for school project • Open the <code>index.html</code> on any phone and share via WhatsApp.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
